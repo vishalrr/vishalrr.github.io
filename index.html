@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishal Rajan — Team Lead &amp; Senior Full-Stack Developer (MERN · PHP/Laravel · Ionic · AI)</title>
+<meta name="description" content="Portfolio of Vishal Rajan, team lead and senior full-stack developer with 9+ years of PHP and 6+ years of MERN. Restaurant ordering SaaS, CRM & sales engagement, AI credential tracking, B2B ordering portals and eCommerce, shipped end-to-end as sole developer.">
+<link rel="icon" href="assets/vishal-rajan.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e1220;
+    --ink-2: #2a3142;
+    --muted: #5d6679;
+    --line: #e3e6ee;
+    --bg: #f4f5f8;
+    --card: #ffffff;
+    --accent: #5b4cf0;
+    --accent-2: #12b5a5;
+    --accent-soft: #eeecff;
+    --dark: #0a0d17;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 32px -12px rgba(16, 24, 40, .18);
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+
+  /* ---------- Nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 40; background: rgba(10, 13, 23, .82); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: var(--display); font-weight: 700; letter-spacing: .2px; }
+  .brand .mono { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); font-size: 14px; }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a { color: #c9cede; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 10px; transition: .2s; }
+  .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,.07); }
+  .nav-links a.cta { background: #fff; color: var(--dark); font-weight: 600; }
+  .nav-links a.cta:hover { background: #e9e7ff; }
+  @media (max-width: 760px) { .nav-links a:not(.cta) { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; color: #fff; background: var(--dark); overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(600px 380px at 85% 20%, rgba(91, 76, 240, .45), transparent 70%),
+      radial-gradient(520px 360px at 10% 90%, rgba(18, 181, 165, .28), transparent 70%); }
+  .hero::after { content: ""; position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(to bottom, #000 30%, transparent); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr .85fr; gap: 56px; align-items: center; padding: 88px 0 72px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #b9f3ea; background: rgba(18,181,165,.12); border: 1px solid rgba(18,181,165,.35); padding: 6px 12px; border-radius: 999px; }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #2ee6c9; box-shadow: 0 0 0 4px rgba(46,230,201,.18); }
+  .hero h1 { font-family: var(--display); font-size: clamp(40px, 5.6vw, 68px); line-height: 1.02; margin: 18px 0 14px; letter-spacing: -1.5px; }
+  .hero h1 span { background: linear-gradient(90deg, #a79bff, #5eead4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .role { font-size: 19px; color: #dfe3ee; font-weight: 500; margin: 0 0 18px; }
+  .hero p.lead { color: #aeb5c7; font-size: 16.5px; max-width: 620px; margin: 0 0 28px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s, box-shadow .2s, background .2s; border: 1px solid transparent; cursor: pointer; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), #7c6dff); color: #fff; box-shadow: 0 10px 24px -10px rgba(91,76,240,.8); }
+  .btn.ghost { color: #fff; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.04); }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); }
+  .btn svg { width: 18px; height: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; max-width: 640px; }
+  .stat { border-left: 2px solid rgba(255,255,255,.14); padding-left: 14px; }
+  .stat b { display: block; font-family: var(--display); font-size: 30px; line-height: 1.1; }
+  .stat small { color: #9aa2b6; font-size: 12.5px; }
+  .portrait { position: relative; justify-self: center; width: min(360px, 100%); }
+  .portrait .frame { position: relative; border-radius: 28px; padding: 6px; background: linear-gradient(160deg, rgba(167,155,255,.9), rgba(94,234,212,.7)); box-shadow: 0 30px 80px -20px rgba(91,76,240,.6); }
+  .portrait img { border-radius: 23px; aspect-ratio: 1/1; object-fit: cover; width: 100%; background: #dfe3ea; }
+  .portrait .tag { position: absolute; background: rgba(14,18,32,.9); border: 1px solid rgba(255,255,255,.12); color: #fff; backdrop-filter: blur(8px); border-radius: 14px; padding: 10px 14px; font-size: 13px; display: flex; gap: 10px; align-items: center; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); }
+  .portrait .tag i { font-style: normal; font-size: 18px; }
+  .portrait .t1 { left: -34px; bottom: 54px; }
+  .portrait .t2 { right: -26px; top: 36px; }
+  .portrait .tag b { display: block; font-size: 13.5px; }
+  .portrait .tag span { color: #9aa2b6; font-size: 12px; }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-top: 56px; }
+    .portrait { order: -1; width: 240px; }
+    .portrait .tag { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 84px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); }
+  h2 { font-family: var(--display); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; margin: 8px 0 0; letter-spacing: -.8px; }
+  .sec-head p { color: var(--muted); max-width: 520px; margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink-2); padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: .2s; }
+  .chip:hover { border-color: #c9c3ff; }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------- Project index ---------- */
+  .index { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 44px; }
+  .index a { display: flex; gap: 12px; align-items: center; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; transition: .2s; }
+  .index a:hover { border-color: #c9c3ff; transform: translateY(-2px); box-shadow: var(--shadow); }
+  .index img { width: 64px; height: 42px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); }
+  .index b { display: block; font-size: 14px; }
+  .index small { color: var(--muted); font-size: 12px; }
+  @media (max-width: 980px) { .index { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .index { grid-template-columns: 1fr; } }
+
+  /* ---------- Project case study ---------- */
+  .project { background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); padding: 28px; margin-bottom: 36px; }
+  .project[hidden] { display: none; }
+  .p-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .p-top > *, .viewer, .browser, .stage { min-width: 0; }
+  @media (min-width: 1001px) { .viewer { position: sticky; top: 84px; } }
+  @media (max-width: 1000px) { .p-top { grid-template-columns: minmax(0, 1fr); } .project { padding: 18px; } }
+  .p-num { font-family: var(--display); font-weight: 700; color: #c4c9d6; font-size: 14px; letter-spacing: 1px; }
+  .p-title { font-family: var(--display); font-size: 32px; line-height: 1.1; margin: 4px 0 6px; letter-spacing: -.6px; }
+  .p-tag { color: var(--ink-2); font-weight: 600; margin: 0 0 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f1f3f7; color: var(--ink-2); border: 1px solid var(--line); }
+  .badge.live { background: #e7f8ef; color: #127a45; border-color: #bfe9d1; }
+  .badge.live::before { content: "●"; margin-right: 5px; font-size: 9px; vertical-align: 1px; }
+  .badge.private { background: #fff5e6; color: #9a5b00; border-color: #fde0b0; }
+  .badge.demo { background: var(--accent-soft); color: #3d2fd0; border-color: #d8d3ff; }
+  .p-desc { color: var(--muted); margin: 0 0 16px; }
+  .p-feats { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 9px; }
+  .p-feats li { position: relative; padding-left: 26px; color: var(--ink-2); font-size: 14.5px; }
+  .p-feats li::before { content: ""; position: absolute; left: 0; top: 6px; width: 15px; height: 15px; border-radius: 5px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>') center/14px no-repeat; mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>') center/14px no-repeat; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .stack span { font-size: 12.5px; font-weight: 600; color: #3d2fd0; background: var(--accent-soft); padding: 4px 10px; border-radius: 8px; }
+  .p-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .p-links a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-decoration: none; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); background: #fff; transition: .2s; }
+  .p-links a:hover { border-color: var(--accent); color: var(--accent); }
+  .p-links a.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .p-links a.main:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .p-note { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+
+  /* viewer */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tab { font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; transition: .15s; }
+  .tab .n { color: #9aa2b6; font-weight: 500; margin-left: 4px; }
+  .tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tab.on .n { color: #9aa2b6; }
+  .browser { border-radius: 14px; overflow: hidden; border: 1px solid #d9dde7; background: #f7f8fb; box-shadow: 0 18px 40px -22px rgba(16,24,40,.45); }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #eef0f5; border-bottom: 1px solid #dfe2ea; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+  .url { flex: 1; font-size: 12px; color: #6b7386; background: #fff; border: 1px solid #e1e4ec; border-radius: 8px; padding: 4px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage { position: relative; aspect-ratio: 16 / 10; background: #fff; cursor: zoom-in; overflow: hidden; }
+  .stage img.main { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity .25s; }
+  .stage.phone { background: radial-gradient(circle at 50% 40%, #f7f8fc, #dde2ee); }
+  .stage.phone img.main { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); height: 92%; width: auto; max-width: none; object-fit: contain; border-radius: 24px; border: 6px solid #0e1220; box-shadow: 0 18px 40px -12px rgba(0,0,0,.45); background: #fff; }
+  .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(14,18,32,.72); color: #fff; font-size: 20px; cursor: pointer; opacity: 0; transition: .2s; display: grid; place-items: center; }
+  .stage:hover .nav-btn { opacity: 1; }
+  .nav-btn.prev { left: 12px; } .nav-btn.next { right: 12px; }
+  .zoom-hint { position: absolute; right: 12px; bottom: 12px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(14,18,32,.72); padding: 5px 9px; border-radius: 8px; opacity: 0; transition: .2s; }
+  .stage:hover .zoom-hint { opacity: 1; }
+  .caption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 12px 2px 0; font-size: 14px; color: var(--ink-2); }
+  .caption b { font-weight: 600; }
+  .caption small { color: #9aa2b6; white-space: nowrap; }
+  .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px; scrollbar-width: thin; }
+  .thumbs button { flex: 0 0 auto; width: 96px; height: 62px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; background: #eef0f5; opacity: .72; transition: .15s; }
+  .thumbs button.m { width: 40px; }
+  .thumbs button img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .thumbs button:hover { opacity: 1; }
+  .thumbs button.on { border-color: var(--accent); opacity: 1; }
+
+  /* flow (order walkthrough) */
+  .flow { margin-top: 28px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  .flow h4 { font-family: var(--display); font-size: 20px; margin: 0 0 4px; }
+  .flow p { color: var(--muted); margin: 0 0 16px; font-size: 14.5px; }
+  .steps { display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: 14px; counter-reset: s; }
+  .step { cursor: zoom-in; }
+  .step .im { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16/11; background: #f2f3f7; }
+  .step .im img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s; }
+  .step:hover .im img { transform: scale(1.04); }
+  .step .im.mob img { object-fit: contain; background: #e9ecf3; }
+  .steps.tall .im { aspect-ratio: 9 / 16; border-radius: 18px; border: 5px solid #0e1220; background: #fff; }
+  .steps.tall .im::before { left: 6px; top: 6px; }
+  .step .im::before { counter-increment: s; content: counter(s); position: absolute; z-index: 1; left: 8px; top: 8px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; }
+  .step b { display: block; font-size: 14px; margin-top: 10px; }
+  .step small { color: var(--muted); font-size: 12.5px; line-height: 1.45; display: block; }
+  @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- Skills ---------- */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .skill h3 { font-family: var(--display); font-size: 18px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .skill h3 i { font-style: normal; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); font-size: 17px; }
+  .skill .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill .tags span { font-size: 13px; padding: 5px 10px; border-radius: 8px; background: #f3f4f8; color: var(--ink-2); font-weight: 500; }
+  @media (max-width: 900px) { .skills { grid-template-columns: 1fr; } }
+
+  /* ---------- Experience ---------- */
+  .exp { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2)); border-radius: 2px; }
+  .tl { position: relative; margin-bottom: 26px; }
+  .tl::before { content: ""; position: absolute; left: -26px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+  .tl .when { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .tl h3 { margin: 2px 0 2px; font-size: 18px; font-family: var(--display); }
+  .tl .at { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .tl ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+  .tl li { margin-bottom: 5px; }
+  .about-card { background: var(--dark); color: #dfe3ee; border-radius: 24px; padding: 30px; position: relative; overflow: hidden; }
+  .about-card::before { content: ""; position: absolute; width: 380px; height: 380px; right: -140px; top: -160px; background: radial-gradient(circle, rgba(91,76,240,.55), transparent 65%); }
+  .about-card h3 { font-family: var(--display); color: #fff; font-size: 24px; margin: 0 0 12px; position: relative; }
+  .about-card p { color: #aeb5c7; position: relative; }
+  .about-card .facts { display: grid; gap: 10px; margin-top: 18px; position: relative; }
+  .about-card .facts div { display: flex; gap: 10px; font-size: 14.5px; }
+  @media (max-width: 900px) { .exp { grid-template-columns: 1fr; } }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--dark); color: #fff; position: relative; overflow: hidden; }
+  .contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 300px at 50% 0%, rgba(91,76,240,.4), transparent 70%); }
+  .contact .wrap { position: relative; text-align: center; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #aeb5c7; max-width: 560px; margin: 14px auto 28px; }
+  .contact .btns { justify-content: center; }
+  .contact-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .contact-grid a { color: #dfe3ee; text-decoration: none; border: 1px solid rgba(255,255,255,.14); padding: 10px 16px; border-radius: 12px; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; transition: .2s; }
+  .contact-grid a:hover { background: rgba(255,255,255,.08); }
+  footer { background: var(--dark); color: #6f778c; font-size: 13px; text-align: center; padding: 0 0 36px; }
+
+  /* ---------- Lightbox ---------- */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(6, 8, 15, .92); display: none; flex-direction: column; }
+  .lb.open { display: flex; }
+  .lb-top { display: flex; justify-content: space-between; align-items: center; color: #dfe3ee; padding: 14px 20px; gap: 16px; }
+  .lb-top .t { font-size: 14px; } .lb-top .t b { color: #fff; }
+  .lb-top button { background: rgba(255,255,255,.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+  .lb-body { flex: 1; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; min-height: 0; padding: 0 10px 20px; }
+  .lb-body img { max-width: 100%; max-height: calc(100vh - 110px); margin: 0 auto; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #fff; }
+  .lb-body button { background: rgba(255,255,255,.1); border: none; color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 22px; cursor: pointer; justify-self: center; }
+  .lb-body button:hover, .lb-top button:hover { background: rgba(255,255,255,.2); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono">VR</span> Vishal Rajan</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="cta">Let's talk</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Open to remote &amp; full-time roles</span>
+      <h1>Hi, I'm <span>Vishal Rajan</span></h1>
+      <p class="role">Team Lead · Senior Full-Stack Developer · MERN · PHP/Laravel · Ionic · AI/LLM integrations</p>
+      <p class="lead">I design, build and ship production SaaS end-to-end, from database schema and REST APIs to real-time dashboards, mobile apps, payments and deployment. I've led a development team for the last 3 years, and most of the products below were delivered by me as the sole developer.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn ghost" href="mailto:vishalrajan61@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> vishalrajan61@gmail.com</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>9+</b><small>years of PHP &amp; Laravel</small></div>
+        <div class="stat"><b>6+</b><small>years of MERN stack</small></div>
+        <div class="stat"><b>3+</b><small>years as team lead</small></div>
+        <div class="stat"><b>10+</b><small>SaaS platforms shipped solo</small></div>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="frame"><img src="assets/vishal-rajan.webp" alt="Portrait of Vishal Rajan"></div>
+      <div class="tag t2"><i>⚡</i><div><b>Real-time systems</b><span>Socket.io order pipelines</span></div></div>
+      <div class="tag t1"><i>🤖</i><div><b>AI integrations</b><span>OpenAI · Claude · OCR</span></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Selected work</div>
+          <h2>Recent projects</h2>
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <p class="p-note" style="margin:-18px 0 22px">A selection of my recent work; I've delivered many more client projects that aren't listed here. Every screenshot below was captured from the running application with demo accounts and demo data created for this portfolio. Real customer data has been replaced or left out.</p>
+      <div class="index" id="index"></div>
+      <div id="projects"></div>
+    </div>
+  </section>
+
+  <section id="skills" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="kicker">Toolbox</div><h2>Skills &amp; technologies</h2></div>
+        <p>The stack I use daily to take products from Figma to production, across web, mobile and backend.</p>
+      </div>
+      <div class="skills" id="skillgrid"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="kicker">Background</div><h2>Experience</h2></div></div>
+      <div class="exp">
+        <div class="about-card reveal">
+          <h3>How I work</h3>
+          <p>I own the whole lifecycle: data modelling, API design, frontend, mobile, third-party integrations, deployment and support after launch. I like products with real users and real-time data: ordering systems, CRMs and dashboards people use all day.</p>
+          <div class="facts">
+            <div>📍 <span>Mohali, Punjab, India · open to remote</span></div>
+            <div>🧱 <span>Schemas of 15–24+ tables / collections</span></div>
+            <div>🔌 <span>Stripe, Square, PayPal, Twilio, Pipedrive, HubSpot, Zapier, Reply.io</span></div>
+            <div>🚀 <span>AWS EC2 / S3, Nginx, PM2, App Store &amp; Play Store releases</span></div>
+            <div>🧑‍🏫 <span>Team lead for 3+ years: plan and assign work, run code reviews, define Git workflows, mentor developers</span></div>
+          </div>
+        </div>
+        <div class="timeline reveal">
+          <div class="tl">
+            <div class="when">2018 – Present</div>
+            <h3>Team Lead · Senior Full-Stack Developer</h3>
+            <div class="at">Indi IT Solutions · Mohali</div>
+            <ul>
+              <li>Team lead for the last 3+ years: plan and assign work, review code, unblock developers and own delivery to clients.</li>
+              <li>Architected and shipped 10+ production SaaS platforms end-to-end as sole developer.</li>
+              <li>Built Socket.io real-time systems (live order boards, kitchen pipelines, activity feeds) used daily by client teams.</li>
+              <li>Integrated Stripe, Square and PayPal: subscriptions, guest checkout, split payments, tips and payouts.</li>
+              <li>Integrated OpenAI and Claude APIs for OCR-driven document parsing and workflow automation.</li>
+              <li>Designed multi-tenant SaaS with up to 4-tier RBAC and bi-directional CRM sync.</li>
+              <li>Owned deployments on AWS (EC2, S3), Nginx/PM2 and mobile store submissions; mentored junior developers.</li>
+            </ul>
+          </div>
+          <div class="tl">
+            <div class="when">2017 – 2018</div>
+            <h3>Junior Developer</h3>
+            <div class="at">MansaInfotech</div>
+            <ul><li>First developer role: built and maintained web applications for client projects.</li></ul>
+          </div>
+          <div class="tl">
+            <div class="when">2014 – 2017</div>
+            <h3>Diploma in Computer Engineering</h3>
+            <div class="at">HP Takniki Shiksha Board</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="kicker" style="color:#a79bff">Contact</div>
+      <h2>Have a product to build?</h2>
+      <p>I'm available for team-lead and senior full-stack roles and freelance projects: SaaS platforms, real-time apps, payment &amp; CRM integrations and AI features.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:vishalrajan61@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://linkedin.com/in/vishal-rajan" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:vishalrajan61@gmail.com">✉️ vishalrajan61@gmail.com</a>
+        <a href="tel:+919816337160">📞 +91 98163-37160</a>
+        <a href="https://linkedin.com/in/vishal-rajan" target="_blank" rel="noopener">in linkedin.com/in/vishal-rajan</a>
+        <a href="https://github.com/vishalrr" target="_blank" rel="noopener">⌥ github.com/vishalrr</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> Vishal Rajan · Built with plain HTML, CSS &amp; JS</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <div class="lb-top"><div class="t" id="lbT"></div><button id="lbX" aria-label="Close">✕</button></div>
+  <div class="lb-body"><button id="lbP" aria-label="Previous">‹</button><img id="lbI" alt=""><button id="lbN" aria-label="Next">›</button></div>
+</div>
+
+<script>
+const S = 'assets/shots/';
+const shot = (dir, file, caption, mobile) => ({ src: S + dir + '/' + file + '.webp', caption, mobile: !!mobile });
+
+/* ===================== PROJECT DATA ===================== */
+const PROJECTS = [
+{
+  id: 'nookandgo', name: 'Nook&Go', tagline: 'Restaurant management & QR-code dine-in ordering SaaS',
+  url: 'nookandgo.indi-it.com', tags: ['MERN'],
+  badges: [['live', 'Live demo'], ['', 'Multi-tenant SaaS'], ['demo', 'Real-time · Socket.io']],
+  desc: 'A multi-restaurant platform. Guests scan the QR code on their table and order from their phone with no app to install. Staff run service from a live order board, and owners manage menus, tables, staff, reservations, subscription and payouts. A super-admin oversees every vendor, order and plan on the platform.',
+  feats: [
+    'QR table ordering: every table gets its own link; guests browse by category, build a cart and pay by card (Stripe) or at the counter',
+    'Real-time order pipeline over Socket.io (Pending → Progress → Completed) synced across owner dashboard, waiter and kitchen screens',
+    'Split the bill at the table, equally or by custom amounts, with per-person Stripe payment links, tips and left-to-pay tracking',
+    'Staff-side POS "Create Order" with table assignment, notes, VAT calculation and cash or card payment',
+    'Menu, category, table/QR, waiter and kitchen-staff management, plus an embeddable reservation widget',
+    'Two-layer Stripe: tiered subscription billing for restaurants and payouts / payment history for owners',
+    'JWT + Google OAuth, OTP and rate limiting; S3 presigned uploads, Google Places addresses, jsPDF receipts, Recharts analytics',
+  ],
+  stack: ['Node.js', 'Express', 'MongoDB (24 collections)', 'Mongoose', 'React 19', 'Socket.io', 'Stripe', 'AWS S3', 'JWT / Passport', 'Google OAuth', 'Recharts', 'jsPDF'],
+  links: [['https://nookandgo.indi-it.com/', 'Open live demo', true], ['https://nookandgo.indi-it.com/restaurant/login', 'Restaurant panel']],
+  note: 'Order #ORD-00570 below was created from the restaurant panel on the live demo for this portfolio (cash, table T2).',
+  flows: [{
+    title: 'Live walkthrough: an order created from the restaurant panel',
+    text: 'Placed from the staff POS on the live demo for this portfolio, from picking items to the kitchen board and the platform-wide admin view.',
+    steps: [
+      { ...shot('nookandgo', '03-create-order-menu', 'Staff POS menu by category; items added to the ticket'), title: 'Pick items' },
+      { ...shot('nookandgo', '04-create-order-checkout', 'Guest, table T2, notes, VAT and "Pay on Cash"'), title: 'Checkout' },
+      { ...shot('nookandgo', '05-order-placed', '#ORD-00570 created and sent to the kitchen'), title: 'Order placed' },
+      { ...shot('nookandgo', '07-dashboard-order-in-progress', 'Appears instantly under "Progress" on the live board'), title: 'Live order board' },
+      { ...shot('nookandgo', '54-admin-all-orders', 'Same order visible to the super-admin in All Orders'), title: 'Super-admin view' },
+    ],
+  }, {
+    title: 'Scan the table QR: the menu opens on the guest\'s phone',
+    text: 'Every table gets its own QR code in the restaurant panel, ready to download or print. Scanning it opens that restaurant\'s menu in the phone browser as a guest, with no app and no sign-up, and the order is tied to the table. Captured on the live demo: the QR for table #416 decodes to the guest menu link shown next.',
+    tall: true,
+    steps: [
+      { ...shot('nookandgo', '39-table-qr-drawer', 'Restaurant panel, Modify Table: table #416 with its own QR, Download QR and Print QR', true), title: 'Table QR' },
+      { ...shot('nookandgo', '40-guest-qr-menu', 'Scanned on a phone: the restaurant menu opens as a guest, no app install', true), title: 'Scan → menu' },
+      { ...shot('nookandgo', '41-guest-menu-scroll', 'Browsing dishes by category', true), title: 'Browse' },
+      { ...shot('nookandgo', '42-guest-added', 'Items in the cart with Pay / Menu actions', true), title: 'Add to cart' },
+      { ...shot('nookandgo', '43-guest-checkout', 'Cart, tip (CHF 2 / 3 / 5 / other) and payment summary with VAT', true), title: 'Cart & tip' },
+    ],
+  }, {
+    title: 'Split the bill: guests at a table share one order',
+    text: 'From the guest checkout a guest can split the CHF 43.00 bill equally or by custom amounts. Each friend gets their own payment link, and the app tracks what is left to pay. Captured on the live demo as a guest, stopping before payment.',
+    tall: true,
+    steps: [
+      { ...shot('nookandgo', '44-guest-pay-options', 'Guest checkout with no account: Pay on Counter, Split Bill or Pay Fully', true), title: 'Choose how to pay' },
+      { ...shot('nookandgo', '45-split-options', 'Split the Bill: divide equally or pay a custom amount', true), title: 'Split options' },
+      { ...shot('nookandgo', '46-split-equal', 'Divide equally: payment summary and your auto-calculated share', true), title: 'Your share' },
+      { ...shot('nookandgo', '47-split-equal-people', 'Divided equally between 4 people: CHF 10.75 each, CHF 32.25 left to collect', true), title: 'Divide equally' },
+      { ...shot('nookandgo', '48-split-custom', 'Custom amounts: you CHF 20, Noah CHF 15, Mia CHF 8; nothing left to pay', true), title: 'Custom amounts' },
+    ],
+  }],
+  groups: [
+    { label: 'Restaurant panel', shots: [
+      shot('nookandgo', '07-dashboard-order-in-progress', 'Dashboard: sales, free tables and live order tracking'),
+      shot('nookandgo', '03-create-order-menu', 'Create Order: staff POS'),
+      shot('nookandgo', '04-create-order-checkout', 'Checkout: table, guest details, VAT, cash or card'),
+      shot('nookandgo', '05-order-placed', 'Order placed and sent to the kitchen'),
+      shot('nookandgo', '10-menu-management', 'Menu management with availability toggles'),
+      shot('nookandgo', '11-table-qr-code', 'Tables & QR codes: per-table QR with Download / Print, occupancy and waiter'),
+      shot('nookandgo', '12-waiter-management', 'Waiter management with shifts'),
+      shot('nookandgo', '13-kitchen-management', 'Kitchen staff management'),
+      shot('nookandgo', '14-categories', 'Menu categories'),
+      shot('nookandgo', '15-subscription', 'Subscription plans (Stripe billing)'),
+      shot('nookandgo', '16-reservations', 'Reservation tool'),
+      shot('nookandgo', '17-payouts', 'Payouts: connected bank account'),
+      shot('nookandgo', '18-payment-history', 'Payment history'),
+      shot('nookandgo', '19-reviews', 'Ratings & reviews'),
+      shot('nookandgo', '20-customers', 'Customers'),
+      shot('nookandgo', '01-restaurant-login', 'Restaurant sign in (email or Google)'),
+    ]},
+    { label: 'Guest · QR (mobile)', shots: [
+      shot('nookandgo', '39-table-qr-drawer', 'Table #416 QR in the restaurant panel: this is what the guest scans', true),
+      shot('nookandgo', '40-guest-qr-menu', 'Guest scans the table QR: restaurant menu, no app install', true),
+      shot('nookandgo', '41-guest-menu-scroll', 'Browsing dishes by category', true),
+      shot('nookandgo', '42-guest-added', 'Items in the cart with Pay / Menu actions', true),
+      shot('nookandgo', '43-guest-checkout', 'Payment: items, tip and summary with VAT', true),
+      shot('nookandgo', '44-guest-pay-options', 'Guest checkout: Pay on Counter, Split Bill or Pay Fully', true),
+    ]},
+    { label: 'Split bill', shots: [
+      shot('nookandgo', '45-split-options', 'Split the Bill: divide equally or pay a custom amount', true),
+      shot('nookandgo', '46-split-equal', 'Divide equally: payment summary and your auto-calculated share', true),
+      shot('nookandgo', '47-split-equal-people', '4 people: CHF 10.75 each, with left-to-pay tracking', true),
+      shot('nookandgo', '48-split-custom', 'Custom amounts per person, with the remaining balance validated', true),
+    ]},
+    { label: 'Super admin', shots: [
+      shot('nookandgo', '51-admin-dashboard', 'Platform dashboard: growth & subscription charts'),
+      shot('nookandgo', '54-admin-all-orders', 'All orders across vendors'),
+      shot('nookandgo', '55-admin-subscription', 'Subscription plan management'),
+      shot('nookandgo', '50-admin-login', 'Admin sign in'),
+    ]},
+  ],
+},
+{
+  id: 'crispybucket', name: 'Crispy Bucket', tagline: 'Multi-location restaurant ordering with scheduled pre-orders & staff apps',
+  url: 'crispybucket.indi-it.com', tags: ['MERN'],
+  badges: [['live', 'Live demo'], ['', 'Multi-location'], ['', '5 role-scoped portals']],
+  desc: 'A branded ordering platform for a wings & fried-chicken chain. Customers pick their nearest location and order takeaway, dine-in or a scheduled pickup from a mobile-first site. Each location\'s manager, cashier and kitchen work from their own dashboards, and a super-admin manages locations, managers, orders, payments and site content.',
+  feats: [
+    'Mobile-first ordering: location picker, "Most popular" carousel, category menu, cart and order history',
+    'Scheduled pre-order engine: a node-cron scheduler surfaces future orders to staff 30 minutes before pickup',
+    '5 portals with dedicated auth and routing: customer, manager, cashier, kitchen and super-admin',
+    'Live order tracking (Today / Scheduled / Completed / Cancelled) and a staff POS for walk-in orders',
+    'Square payments with split payments, tips and service charge; Twilio SMS for OTP & order status; coupon engine',
+    'React 19 SPA performance work: code-splitting, lazy routes and bundle tuning for faster landing & ordering pages',
+  ],
+  stack: ['Node.js', 'Express', 'MongoDB (25 collections)', 'React 19', 'Socket.io', 'Square', 'Twilio', 'node-cron', 'AWS S3', 'Google OAuth'],
+  links: [['https://crispybucket.indi-it.com/', 'Open live demo', true], ['https://crispybucket.indi-it.com/restaurant/login', 'Staff panel']],
+  note: 'Screens captured from the live demo while logged in as customer, manager, cashier, kitchen and admin.',
+  groups: [
+    { label: 'Customer (mobile)', shots: [
+      shot('crispybucket', '13-customer-landing', 'Landing page: order now or view menu', true),
+      shot('crispybucket', '12-customer-home', 'Pick the nearest location', true),
+      shot('crispybucket', '14-customer-menu', 'Location menu with "Most popular" carousel', true),
+      shot('crispybucket', '15-customer-menu-scroll', 'Meals & combos', true),
+      shot('crispybucket', '11-customer-home', 'My orders: takeaway & dine-in history', true),
+      shot('crispybucket', '10-customer-login', 'Sign in with Google or email', true),
+    ]},
+    { label: 'Manager', shots: [
+      shot('crispybucket', '21-manager-home', 'Manager dashboard: sales, tables, order tracking'),
+      shot('crispybucket', '28-manager-create-order', 'Create Order: staff POS'),
+      shot('crispybucket', '22-manager-menu-management', 'Menu management'),
+      shot('crispybucket', '23-manager-waiter-management', 'Cashier management'),
+      shot('crispybucket', '24-manager-kitchen-management', 'Kitchen staff management'),
+      shot('crispybucket', '25-manager-table-management', 'Table management'),
+      shot('crispybucket', '26-manager-manage-categories', 'Categories'),
+      shot('crispybucket', '27-manager-payment-history', 'Payment history'),
+      shot('crispybucket', '20-manager-login', 'Staff sign in'),
+    ]},
+    { label: 'Cashier & kitchen', shots: [
+      shot('crispybucket', '31-cashier-home', 'Cashier board'),
+      shot('crispybucket', '41-kitchen-home', 'Kitchen board'),
+    ]},
+    { label: 'Super admin', shots: [
+      shot('crispybucket', '51-admin-home', 'Admin dashboard: guests, users, managers, recent orders'),
+      shot('crispybucket', '54-admin-all-orders', 'All orders across locations'),
+      shot('crispybucket', '55-admin-payments', 'Payments'),
+      shot('crispybucket', '57-admin-site-settings', 'Site settings'),
+      shot('crispybucket', '58-admin-pages', 'CMS pages'),
+      shot('crispybucket', '50-admin-login', 'Admin sign in'),
+    ]},
+    { label: 'Website', shots: [
+      shot('crispybucket', '16-website-desktop', 'Brand website (desktop)'),
+    ]},
+  ],
+},
+{
+  id: 'peoplelinx', name: 'PeopleLinx', tagline: 'Sales engagement & CRM integration platform (web + iOS/Android)',
+  url: 'login.peoplelinx.com', tags: ['Laravel', 'Mobile', 'AI'],
+  badges: [['live', 'Live in production'], ['', 'Multi-tenant SaaS'], ['', 'Hybrid mobile app'], ['demo', 'AI reports · OpenAI']],
+  desc: 'A sales-engagement platform that turns email-campaign activity into prioritised call lists. It pulls prospects and events from Woodpecker and Reply.io, scores every prospect by engagement, and syncs results to the team\'s CRM. On the admin side, an AI report builder turns a client\'s replied contacts into a ready-to-send Top Leads & Pipeline report. A companion Ionic app brings the same live feed and prospect lists to iOS and Android.',
+  feats: [
+    'Engagement scoring and a real-time live feed of opens, clicks and replies across campaigns',
+    'Event-driven webhook pipeline: Reply.io & Woodpecker in, Pipedrive / HubSpot / Zapier out (bi-directional CRM sync)',
+    'Prospect profiles with call logging, notes, favourites and "completed" workflows',
+    'Team and domain management, productivity tracking and built-in sales-training video library',
+    'AI lead & pipeline reports (OpenAI gpt-4o): upload replied contacts, and the AI ranks each lead High / Medium / Low, estimates the opportunity, explains why it matters and writes next steps',
+    'Report engine batches leads under the OpenAI tokens-per-minute cap with retry, de-duplication and a live progress bar; per-industry prompts (TPA, catering, franchising, MSP, landscaping) and one-click PDF export',
+    'Admin back-office with user, team and domain management',
+    'Ionic 5 / Angular 12 / Capacitor app with FCM push, Socket.io sync, native Google login and deep links',
+  ],
+  stack: ['Laravel 8', 'PHP', 'MySQL', 'Blade', 'jQuery', 'Ionic 5', 'Angular 12', 'Capacitor', 'Socket.io', 'FCM', 'OpenAI API (gpt-4o)', 'Reply.io', 'Woodpecker', 'Pipedrive', 'HubSpot', 'Zapier'],
+  links: [['https://login.peoplelinx.com/', 'Open web app', true], ['https://apps.apple.com/us/app/peoplelinx/id6453694385', 'App Store'], ['https://play.google.com/store/apps/details?id=com.peoplelinx.app', 'Google Play']],
+  note: 'Screens captured from a local run with prospect data replaced by demo data. The AI report shows a fictional client and fictional leads.',
+  flows: [{
+    title: 'AI lead & pipeline report: from replied contacts to a client-ready PDF',
+    text: 'The admin picks the client\'s industry and uploads the replied-contacts export. Leads go to OpenAI in batches sized to stay under the rate limit, and the page shows live progress. The result is a branded report with an overview, prioritised leads and next steps, exportable to PDF.',
+    steps: [
+      { ...shot('peoplelinx', '26-admin-reports', 'Pick the report type (industry prompt) and upload the replied-contacts CSV'), title: 'Upload & configure' },
+      { ...shot('peoplelinx', '27-admin-ai-report-progress', 'Leads sent to OpenAI in batches with live progress: "Processing batch 3 of 5"'), title: 'AI processing' },
+      { ...shot('peoplelinx', '28-admin-ai-report', 'Overview: interested organisations, high-intent replies, lifetime value and follow-up advice'), title: 'Generated report' },
+      { ...shot('peoplelinx', '29-admin-ai-report-full', 'Every lead ranked High / Medium / Low with Est. Opp., last reply and next steps; Export PDF or Copy'), title: 'Prioritised leads' },
+    ],
+  }],
+  groups: [
+    { label: 'Sales rep', shots: [
+      shot('peoplelinx', '03-dashboard', 'Dashboard: scored prospect list beside the live engagement feed'),
+      shot('peoplelinx', '04-dashboard-top-scored', 'Prospects sorted by highest engagement score'),
+      shot('peoplelinx', '05-prospect-profile', 'Prospect profile: score, contact details and activity'),
+      shot('peoplelinx', '06-live-feed', 'Live feed of opens and clicks across campaigns'),
+      shot('peoplelinx', '08-productivity', 'Productivity: calls, notes and completed prospects'),
+      shot('peoplelinx', '11-learn', 'Learn: built-in sales-training video library'),
+      shot('peoplelinx', '01-login', 'Sign in (email or Google)'),
+      shot('peoplelinx', '02-signup', 'Self sign-up'),
+    ]},
+    { label: 'Admin', shots: [
+      shot('peoplelinx', '21-admin-dashboard', 'Admin dashboard: users, teams and activity totals'),
+      shot('peoplelinx', '22-admin-users', 'Users: Reply-connected vs not-connected accounts'),
+      shot('peoplelinx', '28-admin-ai-report', 'AI lead & pipeline report (OpenAI): overview and prioritised leads'),
+      shot('peoplelinx', '29-admin-ai-report-full', 'Full AI report: High / Medium / Low leads with next steps, ready for PDF export'),
+      shot('peoplelinx', '27-admin-ai-report-progress', 'AI report generation with batched OpenAI calls and live progress'),
+      shot('peoplelinx', '26-admin-reports', 'Report generation: industry report types and CSV upload'),
+      shot('peoplelinx', '24-admin-domains', 'Registered company domains'),
+      shot('peoplelinx', '20-admin-login', 'Admin sign in'),
+    ]},
+    { label: 'Mobile app', shots: [
+      shot('peoplelinx', '31-app-store', 'PeopleLinx on the App Store: iPhone, iPad, Mac and Vision Pro'),
+      shot('peoplelinx', '30-play-store', 'PeopleLinx on Google Play (published by Nerdwise Corporation)'),
+    ]},
+  ],
+},
+{
+  id: 'credtrack', name: 'CredTrack', tagline: 'AI-powered credential & certification tracking SaaS',
+  url: 'app.credtrack.org', tags: ['Laravel', 'AI'],
+  badges: [['live', 'Live in production'], ['demo', 'OCR + LLM']],
+  desc: 'Professionals keep every certificate, licence and achievement in one place and never miss a renewal. Uploading a certificate image or PDF runs in-browser OCR, then an OpenAI model turns the text into structured fields, so there is no manual data entry.',
+  feats: [
+    'OCR + LLM pipeline: Tesseract.js reads the document in the browser, then GPT extracts issuer, title, ID and dates',
+    'Expiry engine with three modes (none, fixed date, recertification cycle) and "needs recertification" status',
+    'Scheduled email and in-app alerts before credentials expire, plus recertification history',
+    'Seven achievement types (experience, memberships, conferences, training, publications…) with document uploads',
+    'Two-step verification and identity verification for sensitive data',
+    'Admin back-office: user moderation, stats and education-field management',
+  ],
+  stack: ['Laravel 9', 'PHP 8', 'MySQL', 'OpenAI API', 'Tesseract.js', 'Intervention Image', 'Laravel Sanctum', 'Cron'],
+  links: [['https://app.credtrack.org/', 'Visit app.credtrack.org', true]],
+  note: 'Demo user "Aarav Mehta" was registered through the real sign-up form for these screenshots.',
+  groups: [
+    { label: 'User', shots: [
+      shot('credtrack', '03-dashboard', 'Dashboard: achievements, expiring-soon and expired counters'),
+      shot('credtrack', '04-credentials', 'My Credentials: Active / Needs recertification / Expired filters'),
+      shot('credtrack', '05-add-credential', 'Add credential: upload a document and OCR + AI fill the form'),
+      shot('credtrack', '06-achievements', 'My Achievements'),
+      shot('credtrack', '07-add-achievement', 'Add achievement: seven achievement types'),
+      shot('credtrack', '09-recert-history', 'Recertification history'),
+      shot('credtrack', '08-alerts', 'Alerts & alert settings'),
+      shot('credtrack', '10-settings', 'Profile & settings'),
+      shot('credtrack', '11-two-step', 'Two-step verification'),
+      shot('credtrack', '12-verify-identity', 'Identity verification'),
+      shot('credtrack', '01-login', 'Sign in'),
+      shot('credtrack', '02-signup', 'Sign up'),
+    ]},
+    { label: 'Admin', shots: [
+      shot('credtrack', '21-admin-dashboard', 'Admin dashboard: users, credentials and achievements'),
+      shot('credtrack', '22-admin-users', 'User management'),
+      shot('credtrack', '23-admin-education', 'Field-of-education master data'),
+      shot('credtrack', '20-admin-login', 'Admin sign in'),
+    ]},
+  ],
+},
+{
+  id: 'modernshutters', name: 'Modern Shutter', tagline: 'B2B custom-shutter ordering portal with dealer credit & supplier fulfilment',
+  url: 'app.modern-shutter.com', tags: ['Laravel'],
+  badges: [['live', 'Live in production'], ['', 'Dealer · Supplier · Admin']],
+  desc: 'A trade portal where window-covering dealers configure made-to-measure plantation shutters, pay by card or credit line, and track production. Suppliers receive and fulfil the orders, and admins control pricing, credit and payouts.',
+  feats: [
+    'Multi-step shutter configurator: room, style, panel layout, T-posts, tilt bars, frames, hinges and colours',
+    'Per-dealer pricing (colour and hinge-colour price lists) and credit limits with credit terms',
+    'Pay by Stripe card or dealer credit, with payment due dates, credits report and transaction ledger',
+    'Supplier portal: upcoming and shipped orders, tracking links, delivery dates and Excel export',
+    'Admin: dealers, suppliers, products & attributes, orders on behalf of dealers, commissions and supplier payouts',
+    'Email notifications and in-app notification centre for every order status change',
+  ],
+  stack: ['Laravel 8', 'PHP', 'MySQL', 'Blade', 'jQuery', 'Stripe', 'Laravel Mail'],
+  links: [['https://app.modern-shutter.com/', 'Visit app.modern-shutter.com', true]],
+  note: 'New dealer "Summit Home Interiors" was created through the admin "Add user" form for this portfolio.',
+  groups: [
+    { label: 'Dealer', shots: [
+      shot('modernshutters', '02-dealer-dashboard', 'Dealer dashboard: active orders, totals and credit'),
+      shot('modernshutters', '04-dealer-new-order', 'New order: shutter configurator'),
+      shot('modernshutters', '03-dealer-orders', 'All orders with status and delivery tracking'),
+      shot('modernshutters', '05-dealer-payments', 'Payments: card vs credit, due dates'),
+      shot('modernshutters', '06-dealer-credits', 'Credits report'),
+      shot('modernshutters', '07-dealer-notifications', 'Notifications'),
+      shot('modernshutters', '08-dealer-settings', 'Account settings'),
+      shot('modernshutters', '01-dealer-login', 'Dealer sign in'),
+    ]},
+    { label: 'Supplier', shots: [
+      shot('modernshutters', '10-supplier-dashboard', 'Supplier dashboard: current orders'),
+      shot('modernshutters', '11-supplier-orders', 'Upcoming / shipped orders with export'),
+      shot('modernshutters', '12-supplier-notifications', 'Supplier notifications'),
+    ]},
+    { label: 'Admin', shots: [
+      shot('modernshutters', '21-admin-dashboard', 'Admin dashboard: revenue, profit and active orders'),
+      shot('modernshutters', '22-admin-add-dealer', 'Add dealer with credit limit and credit days'),
+      shot('modernshutters', '23-admin-dealers', 'Dealers'),
+      shot('modernshutters', '24-admin-suppliers', 'Suppliers'),
+      shot('modernshutters', '25-admin-products', 'Products'),
+      shot('modernshutters', '26-admin-add-product', 'Add product with supplier & commission'),
+      shot('modernshutters', '28-admin-orders', 'Received orders'),
+      shot('modernshutters', '29-admin-add-order', 'Create an order on behalf of a dealer'),
+      shot('modernshutters', '30-admin-transactions', 'Transactions ledger'),
+      shot('modernshutters', '31-admin-payouts', 'Supplier payouts'),
+      shot('modernshutters', '20-admin-login', 'Admin sign in'),
+    ]},
+  ],
+},
+{
+  id: 'comparecabinets', name: 'Compare Cabinets', tagline: 'eCommerce & product-comparison platform for kitchen cabinets',
+  url: 'comparecabinets.com', tags: ['Laravel'],
+  badges: [['live', 'Live in production'], ['', 'eCommerce']],
+  desc: 'A members-only cabinet store with a normalised catalogue of cabinet types, door styles, finishes, woods and manufacturers. Shoppers compare products side by side, order samples and check out with saved cards.',
+  feats: [
+    'Normalised 15+ table product schema: variants, price codes, attributes, door styles and manufacturers',
+    'Advanced catalogue filtering (EloquentFilter) and a side-by-side comparison engine',
+    'Stripe checkout with saved cards, multiple shipping addresses, order lifecycle and reviews',
+    'Sample ordering and shareable product links',
+    'Admin back-office: products, variants, categories, door styles, home sliders, CMS pages, orders, contact queries',
+    'Bulk Excel import/export of catalogue data',
+  ],
+  stack: ['Laravel 9', 'PHP 8', 'MySQL', 'Blade', 'Bootstrap 5', 'Stripe', 'EloquentFilter', 'Laravel Excel', 'Sanctum'],
+  links: [['https://www.comparecabinets.com/login', 'Visit comparecabinets.com', true]],
+  note: 'Customer accounts are created by admins. Demo customer "Ryan Cooper" was added through the admin panel for these screens.',
+  groups: [
+    { label: 'Customer', shots: [
+      shot('comparecabinets', '03-shop-catalog', 'Shop: cabinet types, search and catalogue'),
+      shot('comparecabinets', '05-product-detail', 'Product detail: dimensions, hinging, quantity, add to compare'),
+      shot('comparecabinets', '09-cart', 'Cart'),
+      shot('comparecabinets', '11-account', 'My account: addresses & saved cards'),
+      shot('comparecabinets', '12-orders', 'Order history'),
+      shot('comparecabinets', '01-login', 'Sign in'),
+      shot('comparecabinets', '02-register', 'Sign-up page'),
+    ]},
+    { label: 'Admin', shots: [
+      shot('comparecabinets', '21-admin-dashboard', 'Admin dashboard: users, products, orders, revenue'),
+      shot('comparecabinets', '23-admin-products', 'Products'),
+      shot('comparecabinets', '24-admin-add-product', 'Add product: attributes, variants and rich description'),
+      shot('comparecabinets', '25-admin-orders', 'Orders'),
+      shot('comparecabinets', '22-admin-users', 'Customers'),
+      shot('comparecabinets', '26-admin-doors', 'Door styles'),
+      shot('comparecabinets', '27-admin-categories', 'Cabinet types'),
+      shot('comparecabinets', '28-admin-manufacturers', 'Manufacturers'),
+      shot('comparecabinets', '29-admin-sliders', 'Home-page sliders'),
+      shot('comparecabinets', '30-admin-pages', 'CMS pages'),
+      shot('comparecabinets', '20-admin-login', 'Admin sign in'),
+    ]},
+  ],
+},
+{
+  id: 'tuitionlobby', name: 'TuitionLobby', tagline: 'Employer tuition-assistance & reimbursement SaaS',
+  url: 'tuitionlobby (private deployment)', tags: ['Laravel'],
+  badges: [['private', 'Private client project'], ['', '4-tier RBAC']],
+  desc: 'Companies run their employee education-benefit programme here. Employees apply for tuition or certification reimbursement, managers and HR approve against company policy, and owners track spend and history, all on isolated per-company portals.',
+  feats: [
+    '4-tier role-based access: Platform admin, Company owner, Manager/HR, Employee, each with its own dashboard',
+    'Application lifecycle: requested → manager/HR approval → reimbursed, with comments, status history and notifications',
+    'Reimbursement plans (tuition, certification, dependent tuition), scholarships and approved vs requested amounts',
+    'Employee degrees, universities, policy documents and company settings per tenant',
+    'Company onboarding: "Join us" request → admin approval → subscription period',
+    'Bulk Excel import/export (fast-excel) and downloadable application history',
+  ],
+  stack: ['Laravel 8', 'PHP', 'MySQL', 'Blade', 'Bootstrap 5', 'Laravel Sanctum', 'fast-excel'],
+  links: [],
+  note: 'Run locally with demo company "Northwind Logistics"; demo company "Crestline Engineering" was submitted through the real "Join us" form.',
+  groups: [
+    { label: 'Company owner', shots: [
+      shot('tuitionlobby', '10-owner-dashboard', 'Owner dashboard: employees, reimbursed amount, approvals'),
+      shot('tuitionlobby', '11-owner-applications', 'All reimbursement applications'),
+      shot('tuitionlobby', '12-owner-application-detail', 'Application detail with approval timeline'),
+      shot('tuitionlobby', '13-owner-add-application', 'New application'),
+      shot('tuitionlobby', '14-owner-employees', 'Employees'),
+      shot('tuitionlobby', '15-owner-management', 'Managers / HR'),
+      shot('tuitionlobby', '16-owner-universities', 'Universities'),
+      shot('tuitionlobby', '17-owner-policy-docs', 'Policy documents'),
+      shot('tuitionlobby', '18-owner-history', 'Reimbursement history'),
+      shot('tuitionlobby', '19-owner-settings', 'Company settings'),
+    ]},
+    { label: 'Manager', shots: [
+      shot('tuitionlobby', '30-manager-applications', 'Applications awaiting review'),
+      shot('tuitionlobby', '32-manager-history', 'Approval history'),
+      shot('tuitionlobby', '31-manager-employees', 'Team'),
+      shot('tuitionlobby', '33-manager-policies', 'Policy documents'),
+    ]},
+    { label: 'Employee', shots: [
+      shot('tuitionlobby', '40-employee-applications', 'My applications'),
+      shot('tuitionlobby', '41-employee-degrees', 'My degrees'),
+      shot('tuitionlobby', '42-employee-notifications', 'Notifications'),
+      shot('tuitionlobby', '43-employee-history', 'History'),
+    ]},
+    { label: 'Admin', shots: [
+      shot('tuitionlobby', '50-admin-dashboard', 'Platform admin dashboard'),
+      shot('tuitionlobby', '52-admin-users', 'Companies & users'),
+      shot('tuitionlobby', '53-admin-applications', 'All applications'),
+      shot('tuitionlobby', '51-admin-account-requests', 'Company account requests'),
+      shot('tuitionlobby', '54-admin-universities', 'Universities'),
+      shot('tuitionlobby', '55-admin-education', 'Education fields'),
+    ]},
+    { label: 'Website', shots: [
+      shot('tuitionlobby', '01-home', 'Marketing home page'),
+      shot('tuitionlobby', '02-pricing', 'Pricing'),
+      shot('tuitionlobby', '03-join-request', 'Company "Join us" request form'),
+      shot('tuitionlobby', '04-sign-in', 'Sign in'),
+    ]},
+  ],
+},
+];
+
+const SKILLS = [
+  ['⚛️', 'Frontend', ['React 19', 'React Router 7', 'Redux', 'TypeScript', 'JavaScript (ES6+)', 'Angular', 'Blade', 'Bootstrap 5', 'react-hook-form / Yup', 'Recharts']],
+  ['🧩', 'Backend', ['Node.js', 'Express', 'Laravel 8/9', 'PHP 8', 'REST APIs', 'Socket.io', 'JWT / Passport', 'Sanctum', 'Google OAuth', 'OTP / 2FA', 'node-cron']],
+  ['📱', 'Mobile', ['Ionic 5', 'Angular 12', 'Capacitor', 'Cordova', 'React Native / Expo', 'FCM / APNs', 'Deep linking', 'Store releases']],
+  ['🗄️', 'Data', ['MongoDB / Mongoose', 'MySQL / MariaDB', 'Schema design', 'Query optimisation', 'Eloquent']],
+  ['💳', 'Payments & integrations', ['Stripe', 'Square', 'PayPal', 'Twilio', 'Google Maps / Places', 'Pipedrive', 'HubSpot', 'Zapier', 'Reply.io', 'Woodpecker']],
+  ['🤖', 'AI & DevOps', ['OpenAI API', 'Claude API', 'Tesseract.js OCR', 'Prompt engineering', 'AWS EC2 / S3', 'Nginx', 'PM2', 'Git workflows', 'Maestro E2E']],
+];
+
+/* ===================== RENDER ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); e.innerHTML = html; return e; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function renderIndex() {
+  const box = $('#index');
+  PROJECTS.forEach((p) => {
+    const first = p.groups[0].shots[0];
+    box.append(el('a', { href: '#' + p.id }, `<img src="${first.src}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><small>${esc(p.tagline.split(' (')[0])}</small></div>`));
+  });
+}
+
+function renderFilters() {
+  const tags = ['All', ...new Set(PROJECTS.flatMap((p) => p.tags))];
+  const box = $('#filters');
+  tags.forEach((t, i) => {
+    const b = el('button', { class: 'chip' + (i === 0 ? ' on' : ''), type: 'button' }, t);
+    b.onclick = () => {
+      box.querySelectorAll('.chip').forEach((c) => c.classList.remove('on')); b.classList.add('on');
+      document.querySelectorAll('.project').forEach((sec) => { sec.hidden = t !== 'All' && !sec.dataset.tags.split(',').includes(t); });
+      document.querySelectorAll('#index a').forEach((a, k) => { a.style.display = t === 'All' || PROJECTS[k].tags.includes(t) ? '' : 'none'; });
+    };
+    box.append(b);
+  });
+}
+
+function renderProject(p, idx) {
+  const sec = el('article', { class: 'project reveal', id: p.id, 'data-tags': p.tags.join(',') });
+  const total = p.groups.reduce((n, g) => n + g.shots.length, 0);
+  sec.innerHTML = `
+    <div class="p-top">
+      <div class="viewer">
+        <div class="tabs">${p.groups.map((g, i) => `<button class="tab${i ? '' : ' on'}" data-g="${i}" type="button">${esc(g.label)}<span class="n">${g.shots.length}</span></button>`).join('')}</div>
+        <div class="browser">
+          <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 ${esc(p.url)}</div></div>
+          <div class="stage"><img class="main" alt=""><button class="nav-btn prev" type="button" aria-label="Previous screenshot">‹</button><button class="nav-btn next" type="button" aria-label="Next screenshot">›</button><span class="zoom-hint">Click to enlarge</span></div>
+        </div>
+        <div class="caption"><b></b><small></small></div>
+        <div class="thumbs"></div>
+      </div>
+      <div class="info">
+        <div class="p-num">${String(idx + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')} · ${total} screens</div>
+        <h3 class="p-title">${esc(p.name)}</h3>
+        <p class="p-tag">${esc(p.tagline)}</p>
+        <div class="badges">${p.badges.map(([c, t]) => `<span class="badge ${c}">${esc(t)}</span>`).join('')}<span class="badge">Sole developer</span></div>
+        <p class="p-desc">${esc(p.desc)}</p>
+        <ul class="p-feats">${p.feats.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+        <div class="stack">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+        <div class="p-links">${p.links.map(([h, t, main]) => `<a class="${main ? 'main' : ''}" href="${h}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>
+        ${p.note ? `<div class="p-note">ℹ️ ${esc(p.note)}</div>` : ''}
+      </div>
+    </div>
+    ${(p.flows || []).map((f, fi) => `<div class="flow" data-f="${fi}"><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p><div class="steps${f.tall ? ' tall' : ''}" style="--n:${f.steps.length}">${f.steps.map((s, i) => `<div class="step" data-i="${i}"><div class="im${s.mobile && !f.tall ? ' mob' : ''}"><img src="${s.src}" alt="" loading="lazy"></div><b>${esc(s.title)}</b><small>${esc(s.caption)}</small></div>`).join('')}</div></div>`).join('')}`;
+
+  const st = { g: 0, i: 0 };
+  const main = $('img.main', sec), stage = $('.stage', sec), cap = $('.caption b', sec), cnt = $('.caption small', sec), thumbs = $('.thumbs', sec);
+  const all = p.groups.flatMap((g) => g.shots);
+  const show = () => {
+    const g = p.groups[st.g], s = g.shots[st.i];
+    main.style.opacity = .35;
+    const img = new Image(); img.onload = () => { main.src = s.src; main.style.opacity = 1; }; img.src = s.src;
+    main.alt = s.caption; stage.classList.toggle('phone', s.mobile);
+    cap.textContent = s.caption; cnt.textContent = `${st.i + 1} / ${g.shots.length}`;
+    thumbs.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === st.i));
+  };
+  const drawThumbs = () => {
+    thumbs.innerHTML = '';
+    p.groups[st.g].shots.forEach((s, k) => {
+      const b = el('button', { type: 'button', class: s.mobile ? 'm' : '', 'aria-label': s.caption }, `<img src="${s.src}" alt="" loading="lazy">`);
+      b.onclick = () => { st.i = k; show(); };
+      thumbs.append(b);
+    });
+  };
+  sec.querySelectorAll('.tab').forEach((t) => t.onclick = () => {
+    sec.querySelectorAll('.tab').forEach((x) => x.classList.remove('on')); t.classList.add('on');
+    st.g = +t.dataset.g; st.i = 0; drawThumbs(); show();
+  });
+  const step = (d) => { const n = p.groups[st.g].shots.length; st.i = (st.i + d + n) % n; show(); };
+  $('.prev', sec).onclick = (e) => { e.stopPropagation(); step(-1); };
+  $('.next', sec).onclick = (e) => { e.stopPropagation(); step(1); };
+  stage.onclick = () => openLB(all, all.indexOf(p.groups[st.g].shots[st.i]), p.name);
+  sec.querySelectorAll('.flow').forEach((fl) => {
+    const f = p.flows[+fl.dataset.f];
+    fl.querySelectorAll('.step').forEach((s) => s.onclick = () => openLB(f.steps, +s.dataset.i, p.name + ': ' + f.title));
+  });
+  drawThumbs(); show();
+  return sec;
+}
+
+/* Lightbox */
+const lb = { list: [], i: 0, title: '' };
+function paintLB() { const s = lb.list[lb.i]; $('#lbI').src = s.src; $('#lbI').alt = s.caption; $('#lbT').innerHTML = `<b>${esc(lb.title)}</b> · ${esc(s.title ? s.title + ': ' : '')}${esc(s.caption)} <span style="opacity:.6">(${lb.i + 1}/${lb.list.length})</span>`; }
+function openLB(list, i, title) { Object.assign(lb, { list, i: Math.max(0, i), title }); paintLB(); $('#lb').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeLB() { $('#lb').classList.remove('open'); document.body.style.overflow = ''; }
+const moveLB = (d) => { lb.i = (lb.i + d + lb.list.length) % lb.list.length; paintLB(); };
+$('#lbX').onclick = closeLB; $('#lbP').onclick = () => moveLB(-1); $('#lbN').onclick = () => moveLB(1);
+$('#lb').onclick = (e) => { if (e.target.id === 'lb' || e.target.classList.contains('lb-body')) closeLB(); };
+document.addEventListener('keydown', (e) => { if (!$('#lb').classList.contains('open')) return; if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft') moveLB(-1); if (e.key === 'ArrowRight') moveLB(1); });
+
+function renderSkills() {
+  const g = $('#skillgrid');
+  SKILLS.forEach(([i, t, list]) => g.append(el('div', { class: 'skill reveal' }, `<h3><i>${i}</i>${esc(t)}</h3><div class="tags">${list.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`)));
+}
+
+renderIndex(); renderFilters();
+PROJECTS.forEach((p, i) => $('#projects').append(renderProject(p, i)));
+renderSkills();
+$('#yr').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+document.querySelectorAll('.reveal').forEach((r) => io.observe(r));
+const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+['work', 'skills', 'experience', 'contact'].forEach((id) => spy.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
