@@ -104,6 +104,17 @@
   .stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 28px; margin-top: 38px; padding-top: 22px; border-top: 2px solid var(--ink); max-width: 640px; }
   .stat b { display: block; font: 800 40px/1 var(--display); font-variation-settings: "wdth" 75; }
   .stat small { color: var(--muted); font-size: 12.5px; line-height: 1.3; display: block; margin-top: 4px; max-width: 120px; }
+  .hero-side { position: relative; padding-top: 196px; }
+  .me { position: absolute; top: 0; right: 28px; z-index: 2; width: 206px; margin: 0; background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 8px 8px 0; box-shadow: 8px 8px 0 var(--accent); rotate: 4deg; transition: opacity .8s var(--ease), transform .8s var(--ease), rotate .4s var(--ease); }
+  .me:hover { rotate: 0deg; }
+  .me img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: #e6e2d8; }
+  .me figcaption { display: flex; align-items: center; gap: 7px; font: 600 11.5px var(--mono); padding: 8px 4px 9px; }
+  .me .dot { width: 8px; height: 8px; border-radius: 50%; background: #1fbf75; box-shadow: 0 0 0 3px rgba(31,191,117,.2); }
+  @media (max-width: 980px) {
+    .hero-side { display: contents; }
+    .me { position: relative; top: auto; right: auto; order: -1; width: 170px; rotate: -3deg; }
+    .term { order: 2; }
+  }
   .term { position: relative; background: var(--dark); color: #e4e6eb; border-radius: 18px; box-shadow: 12px 12px 0 var(--ink), 0 40px 80px -30px rgba(0,0,0,.5); overflow: hidden; border: 2px solid var(--ink); }
   .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #1a1c21; border-bottom: 1px solid rgba(255,255,255,.06); font: 500 12px var(--mono); color: #8e9199; }
   .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
@@ -341,7 +352,7 @@
 <header class="hero" id="top" data-sec="00|Intro">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="branch-tag" data-r><b>main</b><span class="dot"></span>Open to remote &amp; full-time roles</span>
+      <span class="branch-tag" data-r><b>main</b><span class="dot"></span>Open to remote, hybrid or relocation</span>
       <h1 class="display" data-r style="--d:1">Vishal<span class="l2">Rajan</span></h1>
       <p class="role" data-r style="--d:2">Team Lead · Senior Full-Stack Developer · MERN · PHP/Laravel · Ionic · AI/LLM integrations</p>
       <p class="lead" data-r style="--d:3">I design, build and ship production SaaS end-to-end, from database schema and REST APIs to real-time dashboards, mobile apps, payments and deployment. I've led a development team for the last 3 years, and most of the products below were delivered by me as the sole developer.</p>
@@ -356,6 +367,11 @@
         <div class="stat"><b data-count="10">10+</b><small>SaaS platforms shipped solo</small></div>
       </div>
     </div>
+    <div class="hero-side">
+    <figure class="me" data-r style="--d:2">
+      <img src="assets/vishal-rajan.webp" alt="Portrait of Vishal Rajan">
+      <figcaption><span class="dot"></span>vishal-rajan.webp</figcaption>
+    </figure>
     <div class="term" data-r style="--d:3">
       <div class="term-bar"><i></i><i></i><i></i><span>~/vishal — zsh</span></div>
       <div class="term-body">
@@ -367,6 +383,7 @@
         <a class="term-row" href="#contact"><span class="n">C</span><span class="nm">contact</span><span class="meta">let's talk</span></a>
         <div class="cmd" style="margin:12px 0 0"><b>➜</b> <em>~/vishal</em> <span class="caret"></span></div>
       </div>
+    </div>
     </div>
   </div>
 </header>
@@ -395,7 +412,7 @@
           <h3 class="display">How I work</h3>
           <p>I own the whole lifecycle: data modelling, API design, frontend, mobile, third-party integrations, deployment and support after launch. I like products with real users and real-time data: ordering systems, CRMs and dashboards people use all day.</p>
           <div class="facts">
-            <div>📍 <span>Mohali, Punjab, India · open to remote</span></div>
+            <div>📍 <span>Mohali, Punjab, India · open to remote, hybrid or relocation</span></div>
             <div>🧱 <span>Schemas of 15–24+ tables / collections</span></div>
             <div>🔌 <span>Stripe, Square, PayPal, Twilio, Pipedrive, HubSpot, Zapier, Reply.io</span></div>
             <div>🚀 <span>AWS EC2 / S3, Nginx, PM2, App Store &amp; Play Store releases</span></div>
