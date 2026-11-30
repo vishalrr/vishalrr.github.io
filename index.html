@@ -94,7 +94,7 @@
   .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background-color: var(--paper); background-image: radial-gradient(rgba(17,18,20,.13) 1px, transparent 1.2px); background-size: 22px 22px; }
   .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(900px 600px at 30% 40%, var(--paper) 30%, transparent 75%); pointer-events: none; }
   .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .95fr; gap: 56px; align-items: center; padding: 110px 0 70px; }
-  .branch-tag { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px var(--mono); padding: 7px 12px 7px 8px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
+  .branch-tag { display: inline-flex; align-items: center; gap: 9px; font: 600 12.5px var(--mono); padding: 8px 14px 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
   .branch-tag b { background: var(--ink); color: #fff; border-radius: 6px; padding: 2px 7px; font-weight: 600; }
   .branch-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: #1fbf75; box-shadow: 0 0 0 3px rgba(31,191,117,.2); }
   .hero h1 { font-size: clamp(76px, 12.5vw, 196px); line-height: .82; margin: 22px 0 22px; }
@@ -352,7 +352,7 @@
 <header class="hero" id="top" data-sec="00|Intro">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="branch-tag" data-r><b>main</b><span class="dot"></span>Open to remote, hybrid or relocation</span>
+      <span class="branch-tag" data-r><span class="dot"></span>Open to remote, hybrid or relocation</span>
       <h1 class="display" data-r style="--d:1">Vishal<span class="l2">Rajan</span></h1>
       <p class="role" data-r style="--d:2">Team Lead · Senior Full-Stack Developer · MERN · PHP/Laravel · Ionic · AI/LLM integrations</p>
       <p class="lead" data-r style="--d:3">I design, build and ship production SaaS end-to-end, from database schema and REST APIs to real-time dashboards, mobile apps, payments and deployment. I've led a development team for the last 3 years, and most of the products below were delivered by me as the sole developer.</p>
